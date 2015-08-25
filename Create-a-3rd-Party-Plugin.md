@@ -4,6 +4,7 @@ A plugin can do the following things:
 * Create a new channel
 * Update an existing channel
 * Delete an existing channel
+* Read all user channels (from the Plugin picker in the app)
 
 The integrated channel creator/editor interface is itself a plugin, which can be a good starting point for a developer.
 
@@ -63,3 +64,8 @@ It's the same method as above.
 To delete a channel, call 
 
     deleteChannel(JSONChannel);
+
+## Reading Channels
+Currently you can only read channels when the user selects your plugin from the list of plugins in the CumulusTV app. You can check for this by calling `areReadingAll()` in your plugin.
+
+You can receive a String of your JSON file by calling `getAllChannels()`. You'll want to turn it into either a JSONObject or a ChannelDatabase to make sense of it.
