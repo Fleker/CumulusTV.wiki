@@ -5,6 +5,7 @@ A plugin can do the following things:
 * Update an existing channel
 * Delete an existing channel
 * Read all user channels (from the Plugin picker in the app)
+* Get notified when a channel is about to play and change the stream URL on the fly
 
 The integrated channel creator/editor interface is itself a plugin, which can be a good starting point for a developer.
 
@@ -69,3 +70,6 @@ To delete a channel, call
 Currently you can only read channels when the user selects your plugin from the list of plugins in the CumulusTV app. You can check for this by calling `areReadingAll()` in your plugin.
 
 You can receive a String of your JSON file by calling `getAllChannels()`. You'll want to turn it into either a JSONObject or a ChannelDatabase to make sense of it.
+
+## Channel Playing Notifier
+When the stream is being edited through your interface, you may set the `service` attribute of the `JSONChannel` to specify a package name and a service name to run when the channel is about to be played. This service must launch, detect and change any issues in the channel, and sync those back to the main app in less than 5 seconds. Then the player app will refresh the stream and play it.
